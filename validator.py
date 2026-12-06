@@ -101,6 +101,16 @@ def check_cancellation(data):
     return problems
 
 
+def docx_text(path=DOCX_PATH):
+    """Extract text from the delivered docx (stdlib zipfile + regex on document.xml)."""
+    if not path.exists():
+        return ""
+    import zipfile
+    with zipfile.ZipFile(path) as z:
+        xml = z.read("word/document.xml").decode("utf-8")
+    return re.sub(r"<[^>]+>", "", xml)
+
+
 def check_fictional(data):
     """AC5: no real brand words, phone numbers, emails or URLs in any deliverable text."""
     problems = []
@@ -111,6 +121,9 @@ def check_fictional(data):
         corpus.extend(s["principles"]); corpus.extend(s["banned_phrases"])
     md = MD_PATH.read_text(encoding="utf-8") if MD_PATH.exists() else ""
     corpus.append(md)
+    csv_text = CSV_PATH.read_text(encoding="utf-8-sig") if CSV_PATH.exists() else ""
+    corpus.append(csv_text)
+    corpus.append(docx_text())
     for text in corpus:
         t = nfc(text)
         for brand in REAL_BRAND_DENYLIST:
