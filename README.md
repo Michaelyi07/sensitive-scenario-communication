@@ -32,11 +32,11 @@ information appears anywhere; no client name appears in this repository.
 - OS: Windows Server 2025 x64 (win32)
 - Python 3.13.14 in an isolated project venv (stdlib only + pytest 9.2.0)
 - Word deliverable built with the in-house python-docx pipeline (python-docx
-  venv), then passed through two structural gates:
-  `docx_precheck.py` (layout: keepNext / numPr / pBdr / fonts — all clear) and
-  `docx_output_qa.py` (output-side content QA — PASS: no markdown residue, no
-  declarative/version blocks, no absolute wording, no emoji, no decorative
-  symbols, no mixed-code characters).
+  venv), then passed through two structural gates of the in-house pipeline:
+  a layout gate (keepNext / numPr / pBdr / fonts — all clear) and an
+  output-side content QA (PASS: no markdown residue, no declarative/version
+  blocks, no absolute wording, no emoji, no decorative symbols, no mixed-code
+  characters).
 
 ## Run
 
