@@ -3,3 +3,4 @@ __pycache__/
 .venv/
 solution_text.txt
 *.precheck_bak_*.docx
+evidence/submit_*.py
