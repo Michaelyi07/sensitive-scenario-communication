@@ -1,0 +1,53 @@
+{
+  "checks": [
+    {
+      "check_id": "chapter_md_exists",
+      "expected": "sensitive_scenarios_chapter.md present",
+      "actual": "True",
+      "result": "PASS"
+    },
+    {
+      "check_id": "chapter_docx_exists",
+      "expected": "sensitive_scenarios_chapter.docx present",
+      "actual": "True",
+      "result": "PASS"
+    },
+    {
+      "check_id": "csv_columns",
+      "expected": "columns = scenario,principles,formula,written,im",
+      "actual": "['scenario', 'principles', 'formula', 'written', 'im']",
+      "result": "PASS"
+    },
+    {
+      "check_id": "six_scenarios_four_fields",
+      "expected": "6 verbatim scenarios, principles/formula/written/im all non-empty",
+      "actual": "6 rows, 0 problems: []",
+      "result": "PASS"
+    },
+    {
+      "check_id": "im_within_100_chars",
+      "expected": "every IM script <= 100 chars (NFC, punctuation included)",
+      "actual": "lengths {'会员投诉': 63, '会员权益或服务内容调整': 77, '活动延期或取消': 71, '系统故障与维护': 64, '隐私与数据询问': 57, '负面舆情初步回应': 61}, over-limit: {}",
+      "result": "PASS"
+    },
+    {
+      "check_id": "incorrect_revised_pairs",
+      "expected": ">= 1 incorrect/revised pair per scenario (6 pairs total)",
+      "actual": "6 pairs, problems: []",
+      "result": "PASS"
+    },
+    {
+      "check_id": "cancellation_no_amount_final_authority",
+      "expected": "cancellation templates: 0 amount pattern, final-authority phrase present",
+      "actual": "0 problems: []",
+      "result": "PASS"
+    },
+    {
+      "check_id": "fictional_only_scan",
+      "expected": "0 real-brand / phone / email / URL hits",
+      "actual": "0 hits: []",
+      "result": "PASS"
+    }
+  ],
+  "all_pass": true
+}
